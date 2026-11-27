@@ -1,0 +1,71 @@
+{
+  "name": "imza-studyosu",
+  "productName": "İmza Stüdyosu",
+  "version": "1.0.0",
+  "description": "Şirket e-posta imzası oluşturma, kaydetme ve mail istemcilerine ekleme uygulaması",
+  "main": "src/main/main.js",
+  "author": "Hamza ALMALI",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "icons": "node scripts/build-icons.js",
+    "dist:mac": "electron-builder --mac -c.productName=ImzaStudyosu",
+    "dist:win": "electron-builder --win",
+    "dist": "npm run dist:win && npm run dist:mac",
+    "mac:local": "electron-builder --mac --dir -c.productName=ImzaStudyosu -c.mac.identity=- -c.mac.hardenedRuntime=false"
+  },
+  "devDependencies": {
+    "electron": "^45.5.0",
+    "electron-builder": "^26.18.0",
+    "lucide-static": "^1.82.0",
+    "simple-icons": "^16.38.1"
+  },
+  "build": {
+    "appId": "com.imzastudyosu.app",
+    "productName": "İmza Stüdyosu",
+    "copyright": "© 2026 Hamza ALMALI",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "build/icon.png",
+      "package.json"
+    ],
+    "mac": {
+      "category": "public.app-category.productivity",
+      "target": [
+        "dmg"
+      ],
+      "artifactName": "Imza-Studyosu-${version}-${arch}.${ext}",
+      "executableName": "ImzaStudyosu",
+      "extendInfo": {
+        "CFBundleDisplayName": "İmza Stüdyosu",
+        "LSHasLocalizedDisplayName": true
+      }
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "Imza-Studyosu-Kurulum-${version}.${ext}",
+      "executableName": "ImzaStudyosu"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "İmza Stüdyosu",
+      "language": "1055"
+    },
+    "afterPack": "scripts/after-pack.js"
+  }
+}
